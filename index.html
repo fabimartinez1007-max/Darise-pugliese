@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Logístico - Venta de Jeans</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 32px auto;
+            padding: 0 16px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #243b53;
+        }
+
+        .caja {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 16px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #243b53;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #365779;
+        }
+
+        #resultado {
+            font-weight: bold;
+            color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sistema Logístico de Jeans</h1>
+    <p>Registro de clientes, pedidos y detalles de productos.</p>
+
+    <div class="caja">
+        <h2>CLIENTE</h2>
+
+        <label>ID Cliente:</label>
+        <input id="id_cliente" type="number" placeholder="Ej: 1">
+
+        <label>Nombre:</label>
+        <input id="nombre" type="text" placeholder="Nombre del cliente">
+
+        <label>Dirección:</label>
+        <input id="direccion" type="text" placeholder="Dirección del cliente">
+    </div>
+
+    <div class="caja">
+        <h2>PEDIDO</h2>
+
+        <label>ID Pedido:</label>
+        <input id="id_pedido" type="number" placeholder="Ej: 100">
+
+        <label>Fecha:</label>
+        <input id="fecha" type="date">
+
+        <label>Estado del pedido:</label>
+        <select id="estado">
+            <option value="">Seleccione un estado</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En preparación">En preparación</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+        </select>
+
+        <label>Stock disponible:</label>
+        <input id="stock" type="number" placeholder="Cantidad disponible">
+    </div>
+
+    <div class="caja">
+        <h2>DETALLE</h2>
+
+        <label>ID Producto:</label>
+        <input id="id_producto" type="number" placeholder="Ej: 501">
+
+        <label>Modelo de Jean:</label>
+        <select id="modelo">
+            <option value="">Seleccione un modelo</option>
+            <option value="Jean Skinny">Jean Skinny</option>
+            <option value="Jean Mom">Jean Mom</option>
+            <option value="Jean Wide Leg">Jean Wide Leg</option>
+            <option value="Jean Recto">Jean Recto</option>
+            <option value="Jean Cargo">Jean Cargo</option>
+            <option value="Jean Oxford">Jean Oxford</option>
+        </select>
+
+        <label>Cantidad:</label>
+        <input id="cantidad" type="number" placeholder="Cantidad de jeans">
+    </div>
+
+    <div class="caja">
+        <button onclick="registrar()">Registrar pedido</button>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function registrar() {
+
+            const cliente = document.getElementById("id_cliente").value;
+            const nombre = document.getElementById("nombre").value;
+            const direccion = document.getElementById("direccion").value;
+
+            const pedido = document.getElementById("id_pedido").value;
+            const fecha = document.getElementById("fecha").value;
+            const estado = document.getElementById("estado").value;
+            const stock = document.getElementById("stock").value;
+
+            const producto = document.getElementById("id_producto").value;
+            const modelo = document.getElementById("modelo").value;
+            const cantidad = document.getElementById("cantidad").value;
+
+            const salida = document.getElementById("resultado");
+
+            if (!cliente || !nombre || !direccion ||
+                !pedido || !fecha || !estado ||
+                !stock || !producto || !modelo || !cantidad) {
+
+                salida.style.color = "red";
+                salida.textContent = "Complete todos los campos.";
+                return;
+            }
+
+            if (Number(cantidad) <= 0 || Number(stock) < 0) {
+                salida.style.color = "red";
+                salida.textContent = "Verifique el stock y la cantidad.";
+                return;
+            }
+
+            if (Number(cantidad) > Number(stock)) {
+                salida.style.color = "red";
+                salida.textContent = "Stock insuficiente para realizar el pedido.";
+                return;
+            }
+
+            salida.style.color = "green";
+
+            salida.innerHTML =
+                "¡Pedido registrado correctamente!<br><br>" +
+                "CLIENTE: " + nombre + "<br>" +
+                "ID Cliente: " + cliente + "<br>" +
+                "Dirección: " + direccion + "<br><br>" +
+                "PEDIDO: " + pedido + "<br>" +
+                "Fecha: " + fecha + "<br>" +
+                "Estado: " + estado + "<br>" +
+                "Stock disponible: " + stock + "<br><br>" +
+                "DETALLE DEL PRODUCTO<br>" +
+                "ID Producto: " + producto + "<br>" +
+                "Modelo: " + modelo + "<br>" +
+                "Cantidad: " + cantidad;
+        }
+    </script>
+
+</body>
+</html>	
